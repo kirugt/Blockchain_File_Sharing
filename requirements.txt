@@ -1,0 +1,9 @@
+Flask
+Werkzeug
+cryptography
+requests
+python-dotenv
+web3
+pandas
+scikit-learn
+Flask-WTF

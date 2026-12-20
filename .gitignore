@@ -1,0 +1,10 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+users.db
+encrypted_uploads/
+*.db
+users_backup.db

@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVault | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: linear-gradient(120deg, #0f172a, #164e63);
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .brand span {
+            color: #2dd4bf;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .welcome {
+            font-size: 14px;
+            color: #dbeafe;
+        }
+
+        button, a {
+            transition: 0.2s ease;
+        }
+
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        .welcome-section {
+            margin-bottom: 28px;
+        }
+
+        .welcome-section h1 {
+            font-size: 29px;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .welcome-section p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h2 {
+            font-size: 28px;
+            color: #0f766e;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+        }
+
+        .section h2 {
+            font-size: 21px;
+            margin-bottom: 18px;
+            color: #0f172a;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .quick-card {
+            display: block;
+            text-decoration: none;
+            padding: 20px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #0f172a;
+        }
+
+        .quick-card:hover {
+            background: #ecfeff;
+            border-color: #2dd4bf;
+            transform: translateY(-2px);
+        }
+
+        .quick-card strong {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 16px;
+        }
+
+        .quick-card small {
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .upload-box {
+            background: #f8fafc;
+            border: 2px dashed #94a3b8;
+            padding: 28px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .upload-box p {
+            color: #64748b;
+            margin-bottom: 17px;
+        }
+
+        input[type="file"],
+        input[type="email"],
+        input[type="text"] {
+            width: 100%;
+            max-width: 450px;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: white;
+            margin: 8px 0;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            background: #0f766e;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .primary-btn:hover {
+            background: #115e59;
+        }
+
+        .file-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .file-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            background: #fff;
+        }
+
+        .file-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 13px;
+        }
+
+        .file-name {
+            font-weight: 700;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .file-date {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .action-btn {
+            border: none;
+            border-radius: 7px;
+            padding: 9px 13px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .download-btn {
+            background: #2563eb;
+        }
+
+        .share-btn {
+            background: #0f766e;
+        }
+
+        .revoke-btn {
+            background: #d97706;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
+        .generate-btn {
+            background: #2563eb;
+        }
+
+        .action-btn:hover {
+            opacity: 0.85;
+        }
+
+        .share-form {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 13px;
+            align-items: center;
+        }
+
+        .share-form input {
+            flex: 1;
+            min-width: 180px;
+            margin: 0;
+        }
+
+        .share-password {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            width: 100%;
+            align-items: center;
+        }
+
+        .share-password input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .share-help {
+            width: 100%;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .shared-users {
+            margin-top: 14px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 9px;
+        }
+
+        .shared-users p {
+            font-size: 13px;
+            margin-bottom: 9px;
+            color: #475569;
+        }
+
+        .shared-user {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 8px 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .shared-user span {
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .empty {
+            text-align: center;
+            color: #64748b;
+            padding: 25px 10px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+
+        .flash {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 9px;
+            background: #ecfeff;
+            color: #155e75;
+            border: 1px solid #a5f3fc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 25px;
+            }
+
+            .section {
+                padding: 18px;
+            }
+
+            .welcome-section h1 {
+                font-size: 24px;
+            }
+
+            .file-top {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">Secure<span>Vault</span></div>
+
+    <div class="header-right">
+        <span class="welcome">
+            Welcome, {{ user_name }}
+        </span>
+
+        <form action="{{ url_for('logout') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome-section">
+        <h1>Your Secure File Dashboard</h1>
+        <p>
+            Upload, encrypt, store and share your files securely using
+            AES-256-GCM encryption, IPFS and blockchain-based access control.
+        </p>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for category, message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <section class="stats">
+        <div class="stat-card">
+            <p>My Uploaded Files</p>
+            <h2>{{ files|length }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Files Shared With Me</p>
+            <h2>{{ shared_files|length }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Maximum File Size</p>
+            <h2>100 MB</h2>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Security & Monitoring</h2>
+
+        <div class="quick-links">
+            <a href="{{ url_for('anomaly_dashboard') }}" class="quick-card">
+                <strong>ML Anomaly Detection</strong>
+                <small>View unusual activity detected by the machine learning model.</small>
+            </a>
+
+            <a href="{{ url_for('intrusion_dashboard') }}" class="quick-card">
+                <strong>Intrusion Detection</strong>
+                <small>Review suspicious activities and security alerts.</small>
+            </a>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Upload a Secure File</h2>
+
+        <div class="upload-box">
+            <p>
+                Select a file to encrypt and upload to IPFS.
+                Its file reference and access information are registered on the blockchain.
+            </p>
+
+            <p><strong>Maximum file size: 100 MB</strong></p>
+
+            <form action="{{ url_for('upload_file') }}"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <input type="file" name="file" required>
+
+                <br>
+
+                <button type="submit" class="primary-btn">
+                    Upload Securely
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>My Files</h2>
+
+        {% if files %}
+            <div class="file-list">
+
+                {% for file in files %}
+                    <div class="file-card">
+
+                        <div class="file-top">
+                            <div>
+                                <div class="file-name">{{ file[1] }}</div>
+                                <div class="file-date">
+                                    Uploaded: {{ file[2] }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="file-actions">
+                            <a href="{{ url_for('download_file', file_id=file[0]) }}"
+                               class="action-btn download-btn">
+                                Download
+                            </a>
+
+                            <form action="{{ url_for('delete_file', file_id=file[0]) }}"
+                                  method="POST">
+
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                <button type="submit" class="action-btn delete-btn">
+                                    Delete
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- FILE SHARING FORM -->
+                        <form class="share-form"
+                              action="{{ url_for('share_file', file_id=file[0]) }}"
+                              method="POST">
+
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                            <input type="email"
+                                   name="recipient_email"
+                                   placeholder="Enter recipient's registered email"
+                                   required>
+
+                            <div class="share-password">
+
+                                <input type="text"
+                                       id="share-password-{{ file[0] }}"
+                                       name="share_password"
+                                       placeholder="Generate or enter sharing password"
+                                       autocomplete="off"
+                                       required>
+
+                                <button type="button"
+                                        class="action-btn generate-btn"
+                                        onclick="generateSharePassword('share-password-{{ file[0] }}')">
+                                    Generate Password
+                                </button>
+
+                            </div>
+
+                            <p class="share-help">
+                                Generate a secure password and share it privately
+                                with the recipient. They will need it to download the file.
+                            </p>
+
+                            <button type="submit" class="action-btn share-btn">
+                                Share File
+                            </button>
+
+                        </form>
+
+                        {% set recipients = shared_recipients
+                            | selectattr('0', 'equalto', file[0])
+                            | list %}
+
+                        {% if recipients %}
+                            <div class="shared-users">
+                                <p><strong>Shared with:</strong></p>
+
+                                {% for recipient in recipients %}
+                                    <div class="shared-user">
+                                        <span>{{ recipient[2] }}</span>
+
+                                        <form method="POST"
+                                              action="{{ url_for('revoke_file_access', file_id=file[0], recipient_id=recipient[1]) }}">
+
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                                            <button type="submit" class="action-btn revoke-btn">
+                                                Revoke Access
+                                            </button>
+                                        </form>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <div class="empty">
+                <p>You have not uploaded any files yet.</p>
+                <p>Upload your first file using the section above.</p>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="section">
+        <h2>Shared With Me</h2>
+
+        {% if shared_files %}
+            <div class="file-list">
+
+                {% for file in shared_files %}
+                    <div class="file-card">
+
+                        <div class="file-top">
+                            <div>
+                                <div class="file-name">{{ file[1] }}</div>
+
+                                <div class="file-date">
+                                    Shared by: {{ file[3] }}
+                                </div>
+
+                                <div class="file-date">
+                                    Shared on: {{ file[4] }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="file-actions">
+                            <a href="{{ url_for('download_file', file_id=file[0]) }}"
+                               class="action-btn download-btn">
+                                Download File
+                            </a>
+                        </div>
+
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <div class="empty">
+                <p>No files have been shared with you yet.</p>
+            </div>
+        {% endif %}
+    </section>
+
+</main>
+
+<footer>
+    SecureVault | Blockchain-Based Secure File Storage and Sharing
+    <br>
+    Protected with Encryption, IPFS, Blockchain and ML-Based Security Monitoring
+</footer>
+
+<script>
+    function generateSharePassword(inputId) {
+        const passwordInput = document.getElementById(inputId);
+
+        if (!passwordInput) {
+            alert("Password field not found.");
+            return;
+        }
+
+        if (!window.crypto || !window.crypto.getRandomValues) {
+            alert("Secure password generation is not supported by this browser.");
+            return;
+        }
+
+        const randomBytes = new Uint8Array(16);
+        window.crypto.getRandomValues(randomBytes);
+
+        const password = Array.from(randomBytes)
+            .map(byte => byte.toString(16).padStart(2, "0"))
+            .join("");
+
+        passwordInput.value = password;
+        passwordInput.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+</script>
+
+</body>
+</html>

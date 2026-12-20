@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Anomaly Detection</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #1e3a8a;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(180px, 1fr)
+            );
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #64748b;
+        }
+
+        .number {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        th {
+            background: #e2e8f0;
+        }
+
+        .normal {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .anomaly {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .notice {
+            background: #fff7ed;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back" href="{{ url_for('dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+    <h1>ML-Based Anomaly Detection</h1>
+
+    <p>Isolation Forest Activity Analysis</p>
+
+    <div class="notice">
+        An anomaly is an unusual activity identified by the
+        machine-learning model. It does not automatically
+        indicate an actual security attack.
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Activities</h3>
+            <div class="number">{{ total }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Detected Anomalies</h3>
+            <div class="number">{{ anomaly_count }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Normal Activities</h3>
+            <div class="number">{{ normal_count }}</div>
+        </div>
+
+    </div>
+
+    <h2>Activity Analysis Results</h2>
+
+    {% if not records %}
+
+        <p>{{ message }}</p>
+
+    {% else %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Timestamp</th>
+                        <th>Status</th>
+                        <th>ML Result</th>
+                        <th>Anomaly Score</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+                        <td>{{ record.action }}</td>
+
+                        <td>{{ record.activity_time }}</td>
+
+                        <td>{{ record.status }}</td>
+
+                        <td>
+                            {% if record.anomaly_status == "Anomaly" %}
+                                <span class="anomaly">Anomaly</span>
+                            {% else %}
+                                <span class="normal">Normal</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ record.anomaly_score }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
